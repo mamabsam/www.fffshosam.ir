@@ -1,0 +1,2 @@
+-keep class ir.sam.panel.** { *; }
+-keep class * extends android.accessibilityservice.AccessibilityService { *; }
