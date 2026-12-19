@@ -31,14 +31,14 @@ class MainActivity : AppCompatActivity() {
     private var pend = false
 
     private val proj = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
-        if (r.resultCode == RESULT_OK && r.data != null) boot(r.resultCode, r.data)
+        if (r.resultCode == RESULT_OK && data != null) boot(r.resultCode, r.data)
         else { toast(T.s("denied", cfg.lang)); cfg.master = false; sw.isChecked = false }
     }
 
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         cfg = Cfg(this)
-        if (Build.VERSION.SDK_INT >= 33 &&
+        .val data=r.data if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
         ui()
