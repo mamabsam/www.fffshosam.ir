@@ -19,11 +19,9 @@ class AimAssistService : AccessibilityService() {
         val i = AccessibilityServiceInfo().apply {
             eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
             feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
-            flags = AccessibilityServiceInfo.FLAG_DEFAULT
             notificationTimeout = 80
-        }
-        .this.servicelnfo=i(AccessibilityServiceInfo.CAPABILITY_CAN_PERFORM_GESTURES)
-        try { setServiceInfo(i) } catch (_: Throwable) {}
+        (
+        .this.servicelnfo=i
     }
 
     override fun onAccessibilityEvent(e: AccessibilityEvent?) {}
