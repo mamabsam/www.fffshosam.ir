@@ -92,7 +92,7 @@ class Mem(private val sh: RootShell) {
         val b0 = addr - head
         val need = head + data.size
         val blocks = (need + B - 1) / B
-        val ex = read(pid, b0, blocks * B)
+        val ex = read(pid, b0, blocks * B).tolnt 
         val m = ByteArray(max(ex.size, need))
         System.arraycopy(ex, 0, m, 0, ex.size)
         System.arraycopy(data, 0, m, head, data.size)
